@@ -86,3 +86,73 @@ const onSubmit = e => {
 };
 
 form.addEventListener('submit', onSubmit);
+
+
+jsProducts.addEventListener('click', clickButton);
+ 
+function clickButton(event) {
+  const btn = event.target.closest('.js-details');
+
+  if (!btn) {
+    return;
+  }
+
+  const buttonId = btn.dataset.id;
+
+  console.log(buttonId);
+  const product = products.find((product) =>
+    product.id === Number(buttonId)
+  );
+
+  openProductModal(product);
+  console.log(product);
+}
+
+
+const modal = document.querySelector('.js-modal');
+const closeButton = document.querySelector('.js-modal-close');
+const modalImage = document.querySelector('.js-modal-image');
+const modalTitle = document.querySelector('.js-modal-title');
+const modalPrice = document.querySelector('.js-modal-price');
+const modalSales = document.querySelector('.js-modal-sales');
+
+function openProductModal(product) {
+  const { name, price, image, sales: { week } } = product;
+  modalImage.src = image; 
+  modalImage.alt = name; 
+  modalTitle.textContent = name;
+  modalPrice.textContent = `${price} грн.`;
+  modalSales.textContent = ` Продажів за тиждень: ${week}`;
+
+  modal.classList.add('is-open');
+  
+  window.addEventListener('keydown', onEscapeKeydown);
+  closeButton.addEventListener('click', closeProductModal);
+  modal.addEventListener('click', onBackdropClick);
+}
+
+
+function onEscapeKeydown(event) {
+  if (event.code !== 'Escape') {
+    return;
+  }
+  closeProductModal();
+}
+
+function onBackdropClick(event) {
+  if (event.target === event.currentTarget) {
+    closeProductModal();
+}
+}
+
+function closeProductModal() {
+  modal.classList.remove('is-open');
+
+  window.removeEventListener('keydown', onEscapeKeydown);
+  closeButton.removeEventListener('click', closeProductModal);
+  modal.removeEventListener('click', onBackdropClick);
+
+}
+
+
+
