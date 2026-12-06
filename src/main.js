@@ -49,6 +49,7 @@ const sales = {
   ],
 };
 
+//task 1
 const jsProducts = document.querySelector('.js-products');
 
 function renderProducts(items) {
@@ -69,3 +70,19 @@ function renderProducts(items) {
 }
 
 renderProducts(products);
+
+//task 2
+const form = document.querySelector('.js-search-form');
+const onSubmit = e => {
+  e.preventDefault();
+  const query = form.elements.query.value.toLowerCase().trim();
+
+  const filteredItems = products.filter(({ name }) =>
+    name.toLowerCase().includes(query)
+  );
+  console.log(filteredItems);
+
+  renderProducts(filteredItems);
+};
+
+form.addEventListener('submit', onSubmit);
